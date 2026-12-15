@@ -1,0 +1,39 @@
+using UnityEngine;
+
+public class Flashlight : MonoBehaviour
+{
+    [Header("���������� ��������")]
+    public Light spotLight;
+    public Animator animator;
+
+    [HideInInspector]
+    public bool hasFlashlight = false; // ������� public, ����� ���� ����� ���������, ���� �� �������
+
+    private bool isLightOn = false;
+
+    void Start()
+    {
+        if (spotLight != null)
+            spotLight.enabled = false;
+
+        gameObject.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (!hasFlashlight) return;
+
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            isLightOn = !isLightOn;
+            if (spotLight != null)
+                spotLight.enabled = isLightOn;
+        }
+    }
+
+    public void EquipFlashlight()
+    {
+        hasFlashlight = true;
+        gameObject.SetActive(true);
+    }
+}
